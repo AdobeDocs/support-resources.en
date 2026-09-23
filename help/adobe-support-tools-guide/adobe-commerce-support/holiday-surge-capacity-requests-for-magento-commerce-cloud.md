@@ -29,7 +29,7 @@ The following information is available for each resize request:
 
  ## Request surge capacity
 
-Adobe Commerce merchants on our cloud infrastructure that anticipate a need for additional capacity during the holiday season should [submit a Surge Capacity Support Ticket](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/how-to/how-to-request-temporary-magento-upsize.html) via our Help Center, indicating the dates and expected capacity needs within the ticket. Please note that increased capacity will require usage of your licensed overage capacity.
+Adobe Commerce merchants on our cloud infrastructure that anticipate a need for additional capacity during the holiday season should [submit a surge capacity support ticket](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/how-to/how-to-request-temporary-magento-upsize.html) via our Help Center, indicating the dates and expected capacity needs within the ticket. Please note that increased capacity will require usage of your licensed overage capacity.
 
 >[!NOTE]
 >
