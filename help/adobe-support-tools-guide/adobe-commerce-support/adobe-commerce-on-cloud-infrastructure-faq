@@ -1,7 +1,38 @@
 ---
 title: Adobe Commerce on cloud infrastructure FAQ
 description: Find answers to common questions about Adobe Commerce on cloud infrastructure, including service upgrades, maintenance, backups, scaling, and support.
-
+feature: Support, Roles/Permissions, Tools and External Services, Admin Workspace, Iaas, Marketing Tools
+feature-set: Commerce
+solution: Commerce
+TQID: 'https://experienceleague.adobe.com/VIaRuZRC8RszH4aBY7aa9zuS6JfdP-NwG859kUOcEGM'
+product_v2:
+  - id: d0a3eab4-7b10-4d96-a71e-6c0f8e7b7c87
+    internal-label: CX Enterprise
+feature_v2:
+  - id: 1e0ea71a-a210-5748-9b0f-c02c2ef6a746
+    internal-label: Workflows
+  - id: 498495a2-cf39-51d9-b3fa-0013e205931b
+    internal-label: Marketing
+  - id: 68e23950-998e-54c9-b633-64f802aa0fea
+    internal-label: Migration
+  - id: c9e8aacc-3520-5f37-83f1-3025bd0e798b
+    internal-label: Database
+  - id: fdbb8fc9-ffa3-4b86-88fe-aa4c5a3e1bc6
+    internal-label: Administration
+subfeature_v2:
+  - id: b75843fa-0a67-4a44-a6b1-cc627b0481dc
+    internal-label: Support
+  - id: f1299f18-ec4b-4531-b2a2-df3b94ff9a68
+    internal-label: User management
+topic_v2:
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
+    internal-label: Implementation
+  - id: c1579802-ddd4-4214-8a91-97b2066abe11
+    internal-label: Troubleshooting
+  - id: d095671a-1355-40aa-8b5f-06c33c68080b
+    internal-label: Security
+  - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
+    internal-label: Administration
 ---
 
 ## Adobe Commerce on cloud infrastructure FAQ
