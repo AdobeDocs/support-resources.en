@@ -116,6 +116,12 @@ See [Set up Valkey service](https://experienceleague.adobe.com/en/docs/commerce-
 
 No. Adobe does not guarantee zero downtime for service upgrades. Plan a maintenance window that allows time for the change, deployment, any required reindexing, and validation.
 
+#### Who must be available during a Production upgrade?
+
+An engineer from your team or implementation partner must remain online and available throughout the scheduled Production upgrade window to coordinate with Adobe Support, enable maintenance mode and deploy as required, and validate critical application and business workflows. Scheduling during a low-traffic period or enabling maintenance mode does not replace this requirement.
+
+See [Customer availability during upgrades](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/upgrade/commerce-version#customer-availability-during-upgrades).
+
 #### Will the storefront and Admin remain available?
 
 For planned service changes, enable maintenance mode before work begins, as coordinated with Adobe Support. While maintenance mode is enabled, customers cannot access the storefront. Admin access may also be affected by service restarts or deployments. Confirm the expected impact with Adobe Support. After the change, validate the storefront, Admin, and critical workflows before disabling maintenance mode.
@@ -140,6 +146,8 @@ Deploy the environment after Adobe completes the service change, even if the Com
 See [Upgrade Commerce version](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/upgrade/commerce-version).
 
 ### 4. Operating-system maintenance
+
+The schedule and notification details below describe the standard cloud infrastructure operating-system maintenance process. Adobe Managed Services (AMS) customers follow a different process, in effect since May 2026. Some Ultimate customers may follow that process by exception. Confirm the applicable process, schedule, and any exceptions with CloudOps through Adobe Support.
 
 #### How are operating-system upgrades handled?
 
@@ -172,7 +180,13 @@ See [System requirements](https://experienceleague.adobe.com/en/docs/commerce-op
 
 #### Can a service upgrade be rolled back on demand?
 
-Most services can be rolled back by Adobe on request through a Support ticket. The database is the exception. A downgraded database service starts empty, so your team must restore the data from your own backup or database dump. Before any upgrade, enable maintenance mode and take a database and code backup.
+Service downgrades are not a standard procedure and should be considered only as a last resort when troubleshooting or rolling back application code does not resolve the issue. Contact Adobe Support to assess feasibility, risks, and the recovery plan.
+
+Downgrading a database requires recreating the database service, which starts empty, and restoring data from a backup. Your team must restore the data from your own backup or database dump.
+
+Before any upgrade, enable maintenance mode and create and validate your own database and code backups. Disaster recovery snapshots are not a substitute for upgrade-preparation backups.
+
+See [Backup (snapshot) on Cloud: FAQ](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/faq/backup-snapshot-on-cloud-faq#preparing-for-an-upgrade).
 
 #### How do I create a manual backup?
 
@@ -360,7 +374,9 @@ See [SSH access denied after adding user or SSH key](https://experienceleague.ad
 
 #### How do I set up email sending for my domain?
 
-Submit a Support ticket with the sending domain and the "from" address. Adobe gives you DNS records (DKIM and SPF) to add. Each environment needs its own records.
+For Pro Staging and Production, submit a Support ticket with the environment, sending domain, and the "from" address to request DKIM and domain authentication. Add the DNS records provided by Adobe for each of these environments.
+
+Adobe-provided DKIM and domain authentication are available only for Pro Staging and Production, not Starter or Pro Integration environments. See [SendGrid email service](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/sendgrid).
 
 #### Emails are not arriving. What should I check?
 
@@ -376,7 +392,7 @@ On Pro environments, inspect `/var/log/mail.log` for delivery errors, including 
 
 If the issue continues, submit a Support ticket with the environment, affected recipient address, message subject, and approximate send time. Support can review SendGrid activity logs for the most recent 30 days.
 
-See [SendGrid email service](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-34043) and [Configure outgoing emails](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/outgoing-emails).
+See [SendGrid email service](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/sendgrid) and [Configure outgoing emails](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/outgoing-emails).
 
 #### Can I get email logs for the last 30 days?
 
@@ -434,9 +450,9 @@ See [Crons property](https://experienceleague.adobe.com/en/docs/commerce-on-clou
 
 Within 14 days of closure, reply on the case.
 
-#### When does a case close automatically?
+#### When can a case close if I do not respond?
 
-A case closes automatically after 3 business days with no response from you.
+Support may close a case after follow-up attempts if you do not respond by the communicated deadline. The timing depends on the case context. This is distinct from the automatic closure process; confirm the current process and any response deadline with Adobe Support.
 
 #### How do I get notified about planned maintenance?
 
