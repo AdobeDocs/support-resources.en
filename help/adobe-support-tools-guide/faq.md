@@ -101,8 +101,3 @@ AAC will give customers the best updates and enhanced features in the future exp
  
 +++
  
-+++**What new features are in AAC not currently available to customers in Workfront?**
- 
- 
- 
-+++
