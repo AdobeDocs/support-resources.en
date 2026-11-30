@@ -25,7 +25,7 @@ The following information is available for each resize request:
 * **Size End Date**: date when the cluster was returned to the previous size.
 * **vCPU Size**: the size of the cluster after the upsize.
 * **Days Usage**: for how many days the cluster stayed upsized.
-* **Period vCPU**: changed vCPU size by the number of days it was used. (for example, vCPU size 192 by 25 days equals 4,800).
+* **Period vCPU**: changed vCPU size by the number of days it was used (for example, vCPU size 192 by 25 days equals 4,800).
 
  ## Request surge capacity
 
