@@ -72,7 +72,9 @@ See [Update services best practices](https://experienceleague.adobe.com/en/docs/
 
 #### What does Adobe upgrade, and what does my team upgrade?
 
-Adobe upgrades infrastructure services such as MariaDB, Valkey/Redis, OpenSearch, and RabbitMQ in Pro Staging and Production. Your team manages the PHP version through `.magento.app.yaml` and Composer dependencies through `composer.json` and `composer.lock`, including dependency updates. Your team is also responsible for upgrading the Commerce application and extensions, and deploying required application and project configuration changes.
+Adobe upgrades infrastructure services such as MariaDB, Valkey/Redis, OpenSearch, and RabbitMQ in Pro Staging and Production. For service version upgrades, also update `.magento/services.yaml` with the target versions. On Pro Staging and Production, changing this file alone does not apply the service version change. See the [.magento/services.yaml example](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml). Your team manages the PHP version through `.magento.app.yaml` and Composer dependencies through `composer.json` and `composer.lock`, including dependency updates. Your team is also responsible for upgrading the Commerce application and extensions, and deploying required application and project configuration changes.
+
+Before upgrading a service in Production, test the upgrade in a non-production environment, such as Pro Staging.
 
 #### Can multiple services be upgraded at once?
 
@@ -141,34 +143,29 @@ These are estimates, not guarantees. Use the timing from your Staging upgrade to
 
 Ensure `.magento/services.yaml` reflects the upgraded service versions and `.magento.app.yaml` contains any required relationship or application configuration changes. If you already updated these files for the upgrade request, verify they match the completed change.
 
-Deploy the environment after Adobe completes the service change, even if the Commerce application version has not changed. For OpenSearch, plan a full reindex. For RabbitMQ, redeploy to reinitialize the message queues. Then validate the application.
+Deploy the environment after Adobe completes the service change, even if the Commerce application version has not changed. For OpenSearch, plan a full reindex. For RabbitMQ, redeploy to reinitialize the message queues. Then have your team test the storefront, Admin, and critical application workflows before considering the upgrade complete.
 
 See [Upgrade Commerce version](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/upgrade/commerce-version).
 
 ### 4. Operating-system maintenance
 
-The schedule and notification details below describe the standard cloud infrastructure operating-system maintenance process. Adobe Managed Services (AMS) customers follow a different process, in effect since May 2026. Some Ultimate customers may follow that process by exception. Confirm the applicable process, schedule, and any exceptions with CloudOps through Adobe Support.
+This section describes the standard cloud infrastructure operating-system maintenance process. AMS customers follow a different process, in effect since May 2026. Some Ultimate projects may follow the AMS process by exception; this is project-specific and should not be assumed. Confirm the applicable process, schedule, and notification timeline for your project with Adobe Commerce Support.
 
 #### How are operating-system upgrades handled?
 
-Adobe performs routine operating-system, OS-dependent package, minor service, and security updates three times each year, in Q1, Q2, and Q3. Routine quarterly maintenance is not scheduled in Q4.
+Under the standard process, Adobe performs routine operating-system, OS-dependent package, minor service, and security updates. Timing and advance notice depend on the applicable process and environment; Adobe Support confirms the maintenance window for your project.
 
 - Staging and Production upgrades are scheduled separately.
-- The upgrade takes approximately 1 hour per node.
+- Upgrade duration depends on the applicable process, project configuration, and cluster size; Adobe Support will confirm the estimate for your project.
 - The total duration depends on the size of your cluster.
 
 #### Will I be notified about an operating-system upgrade?
 
-The Cloud account owner receives advance email notification:
-
-- **Production:** at least 1.5 weeks before the upgrade.
-- **Staging:** at least 1 week before the upgrade.
-
-No completion email is sent.
+The Cloud account owner receives advance email notification. The applicable notification lead time depends on the offering and environment; confirm the expected notice and completion communications with Adobe Support.
 
 #### Can I skip or reschedule an operating-system upgrade?
 
-The upgrade cannot be skipped. You can request a different schedule by submitting a Support ticket.
+Routine maintenance is required. If the proposed date presents a conflict, contact Adobe Support to discuss whether a different schedule is available; options depend on the applicable process and are not guaranteed.
 
 #### Which packages are updated?
 
@@ -180,11 +177,7 @@ See [System requirements](https://experienceleague.adobe.com/en/docs/commerce-op
 
 #### Can a service upgrade be rolled back on demand?
 
-Service downgrades are not a standard procedure and should be considered only as a last resort when troubleshooting or rolling back application code does not resolve the issue. Contact Adobe Support to assess feasibility, risks, and the recovery plan.
-
-Downgrading a database requires recreating the database service, which starts empty, and restoring data from a backup. Your team must restore the data from your own backup or database dump.
-
-Before any upgrade, enable maintenance mode and create and validate your own database and code backups. Disaster recovery snapshots are not a substitute for upgrade-preparation backups.
+A downgrade or rollback is non-standard and considered a last resort. Adobe reviews whether it is technically feasible and appropriate after assessing the risks and recovery plan; submit a Support ticket to discuss options. A downgraded database service starts empty, so your team must restore the data from a customer-created database backup or dump. Before upgrading, create and validate your database and code backups, and enable maintenance mode as coordinated with Adobe Support.
 
 See [Backup (snapshot) on Cloud: FAQ](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/faq/backup-snapshot-on-cloud-faq#preparing-for-an-upgrade).
 
@@ -192,9 +185,9 @@ See [Backup (snapshot) on Cloud: FAQ](https://experienceleague.adobe.com/en/docs
 
 For Starter and Pro Integration, create a manual backup from the Cloud Console or a snapshot from the Cloud CLI. You must have an Admin role for the environment. A manual backup can be restored within seven days.
 
-For Pro Staging and Production, create a database dump when you need a separate manual database backup. See [Back up the database](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/storage/database-dump).
+For Pro Staging and Production, create a database dump when you need a separate manual database backup. Your team is responsible for creating and restoring database dumps; Adobe/Platform does not perform these customer-managed dump/restore operations. See [Back up the database](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/storage/database-dump).
 
-You can also back up code directly on Pro Staging and Production clusters. Run the following command in the terminal, adjusting it for folders or paths you want to include or exclude:
+You can also back up code directly on Pro Staging and Production clusters. The command below creates a compressed archive under `var/support` from the listed application and project paths, while excluding `pub/media`. It does not back up the database; create a separate database dump when needed. Review the included paths and exclusions for your project before relying on the archive. Run the command in the terminal, adjusting it for folders or paths you want to include or exclude:
 
 ```bash
 mkdir -p var/support
@@ -205,7 +198,7 @@ See [Backup management](https://experienceleague.adobe.com/en/docs/commerce-on-c
 
 #### How can I request restoration from an automatic backup?
 
-Pro Staging and Production receive regular backups for disaster recovery. To request recovery from an available backup, open an Adobe Commerce Support case and include your project ID, environment, requested backup date and time in UTC, and the reason for recovery. Adobe Support will review the request, confirm the available backup details, and coordinate retrieval.
+Where a disaster-recovery backup is available for Pro Staging or Production, open an Adobe Commerce Support case to request recovery. Include your project ID, environment, requested backup date and time in UTC, and the reason for recovery. Adobe Support will review the request, confirm the available backup details, and coordinate retrieval. These disaster-recovery backups are not a substitute for your own validated pre-upgrade backup.
 
 #### How long does a database backup or restore take?
 
@@ -221,13 +214,13 @@ See [Back up the database](https://experienceleague.adobe.com/en/docs/commerce-o
 
 If you use a standard-sized Pro Integration environment, you can request an upgrade to Enhanced Integration through Adobe Commerce Support.
 
-Enhanced Integration provides more resources, but it may not resolve every performance issue. The benefit depends on your application's resource requirements.
+Enhanced Integration provides more resources, but it may not resolve every performance issue. The benefit depends on your application's resource requirements. For Integration environment performance practices, see [Integration environment guidance](https://experienceleague.adobe.com/en/docs/commerce-cloud-service/user-guide/architecture/starter-architecture?lang=en#integration-environment).
 
 See [Integration Environment enhancement request](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27242).
 
-#### What is an upsize?
+#### What is an upsize for Pro Staging and Production?
 
-An upsize increases the capacity (vCPU and size) of your existing cluster. It does not add nodes. Larger upsizes need additional approval before Adobe can make the change, which can add time, so submit the request as early as possible.
+The upsize process described here applies to Pro Staging and Production cluster capacity. For Pro Integration, use the Enhanced Integration request described above. An upsize increases the vCPU and size of an existing cluster; it does not add nodes. Larger upsizes need additional approval before Adobe can make the change, which can add time, so submit the request as early as possible.
 
 #### How do I request a temporary vCPU increase?
 
@@ -283,6 +276,8 @@ Check your contracted storage first:
 - **Within your contracted allocation:** no further approval is needed.
 - **Beyond your contracted allocation:** additional cost applies, and your account team must help approve the increase.
 
+Successive disk increases may be subject to an AWS cooldown period. Confirm timing with Adobe Support before requesting another increase.
+
 See [Manage disk space](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/storage/manage-disk-space).
 
 ### 7. Domains and certificates
@@ -332,11 +327,11 @@ Yes, for Pro Staging and Production. Submit a Support ticket with the environmen
 
 #### Where can I find my outbound IP addresses for a third-party allowlist?
 
-It depends on the environment. For Integration, use the published regional IP addresses on [Regional IP addresses](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/regional-ip-addresses). For Pro Staging and Production, each node has a static outbound IP. SSH to each node and run `curl -s -o - ifconfig.io`, then share the IP of every node with the third party. If autoscaling is enabled, include the service node IPs too. If you need help, open a Support case.
+It depends on the environment. For Integration, use the published regional IP addresses on [Regional IP addresses](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/regional-ip-addresses). For Pro Staging and Production, outbound traffic may use node addresses or NAT-based egress through core or service nodes, depending on the project architecture. Ask Adobe Support to confirm the outbound IP addresses applicable to your environment before updating third-party allowlists. If autoscaling is enabled, confirm whether service-node IPs are also required. If you need help, open a Support case.
 
 #### Why am I getting 403 errors in the Admin?
 
-Your IP may be on a Fastly blocklist ACL. Check your Fastly ACLs, or ask Adobe Support to check. Fastly does not keep a history of who changed an ACL.
+A 403 Forbidden response means the request was understood but access was denied. The status alone does not identify which layer denied the request; possible sources include the application, authentication or authorization controls, CDN/WAF rules, or another platform layer. Do not treat the status alone as evidence of a Fastly ACL issue. If the cause is unclear, submit a Support case with the environment, affected URL, time of the request, and any request or correlation ID.
 
 #### How do I set up AWS PrivateLink?
 
@@ -374,13 +369,11 @@ See [SSH access denied after adding user or SSH key](https://experienceleague.ad
 
 #### How do I set up email sending for my domain?
 
-For Pro Staging and Production, submit a Support ticket with the environment, sending domain, and the "from" address to request DKIM and domain authentication. Add the DNS records provided by Adobe for each of these environments.
-
-Adobe-provided DKIM and domain authentication are available only for Pro Staging and Production, not Starter or Pro Integration environments. See [SendGrid email service](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/sendgrid).
+Submit a Support ticket with the sending domain and the "from" address. For Pro Staging and Production, Adobe provides DNS records (DKIM and SPF) to add. Each environment needs its own records.
 
 #### Emails are not arriving. What should I check?
 
-First confirm that outgoing email is enabled for the environment. Verify that the sender address uses a domain you own, and that the sender domain's DNS records are configured correctly. For Pro Staging and Production, confirm that any SendGrid authentication records provided by Support are published in DNS.
+For Integration and Starter Staging, use the Cloud Console's **Enable outgoing emails** setting: open your project, go to **Environments**, select the environment, open **Configure environment**, and check the toggle. This setting does not control Pro Staging or Production, where outgoing email is enabled by default; the Cloud Console may not reflect its actual status. If you need the Pro status confirmed, contact Adobe Commerce Support. See [Configure outgoing emails](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/outgoing-emails). Verify that the sender address uses a domain you own and that the sender domain's DNS records are configured correctly. For Pro Staging and Production, confirm that any SendGrid authentication records provided by Support are published in DNS.
 
 From the environment, send one controlled test message to an address you can check, then review the inbox and spam folder:
 
@@ -426,7 +419,7 @@ Notify Adobe Support immediately and mark the case urgent. Adobe will rotate the
 
 #### My deployment is stuck or the site is in maintenance mode. What should I do?
 
-A deployment that is still running blocks any new deployment. You may see "Waiting for other activities to complete", and you cannot redeploy until it ends. Check the deploy log first. If the activity cannot be cancelled from the Cloud Console or with `magento-cloud activity:cancel <activity_id>`, submit a Support ticket and Adobe will stop or clear it. If the deploy hung during `setup:upgrade`, a recently added module is often the cause, so remove or fix it before you redeploy. If you see a message that the environment is under planned maintenance, wait for it to finish, then redeploy.
+A deployment that is still running can block a new deployment, and you may see "Waiting for other activities to complete". Check the deploy log and the current activity in the Cloud Console. If the activity cannot be cancelled through the Cloud Console, submit a Support ticket with the activity ID and relevant error details. If the deployment remains stuck or the environment reports planned maintenance, contact Support for guidance. Several issues can cause a deployment to stall, so use the deploy log and activity details to guide diagnosis rather than assuming a specific module or maintenance state.
 
 #### How do I disable cron jobs?
 
@@ -450,10 +443,10 @@ See [Crons property](https://experienceleague.adobe.com/en/docs/commerce-on-clou
 
 Within 14 days of closure, reply on the case.
 
-#### When can a case close if I do not respond?
+#### When may a case be closed?
 
-Support may close a case after follow-up attempts if you do not respond by the communicated deadline. The timing depends on the case context. This is distinct from the automatic closure process; confirm the current process and any response deadline with Adobe Support.
+Support may close a case after follow-up attempts if you do not respond by the communicated deadline. The timing depends on the case context and next steps agreed with you. This is separate from the automatic case closure process; the timeline depends on the applicable case process, so do not assume a universal three-business-day closure timer.
 
 #### How do I get notified about planned maintenance?
 
-Subscribe to proactive notifications at [status.adobe.com](https://status.adobe.com) and select **Adobe Commerce**.
+Subscribe to proactive notifications at [status.adobe.com](https://status.adobe.com/help/proactivesubscriptions) and select Adobe Commerce.
