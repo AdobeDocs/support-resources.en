@@ -37,6 +37,14 @@ These release notes contain updates to the Experience League support and include
 ![Fix](../adobe-support-tools-guide/assets/fix.svg) Fixes and improvements
 ![Bug](../adobe-support-tools-guide/assets/bug.svg) Known issues
 
+## December 9, 2026 - Submit Premium Learning cases in Experience League Support
+
+1. If you have a Premium Learning subscription, you can now submit cases about Premium Learning in Experience League Support.
+
+1. Premium Learning entitlements aren't tied to a single organization. You can manage Premium Learning cases from any organization that you select, if the email address you sign in with has access to Premium Learning.
+
+1. Initially, cases can be submitted only through the classic case form. **AI Chat** for Premium Learning will be added in a future release.
+
 ## September 15, 2026 - Updates to After-Hours Support in Japan  
 
 1. Customers in Japan can now get phone-based (IVR) support from a new **AI Voice Assistant** during evenings, nights, and weekends, when live agents are not available. Natural speech in Japanese is supported—no keywords or menu navigation required.
