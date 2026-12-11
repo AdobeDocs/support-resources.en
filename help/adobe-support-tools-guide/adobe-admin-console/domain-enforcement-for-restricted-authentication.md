@@ -56,4 +56,4 @@ Configure domains and directories to match the authentication and security requi
 
 **Transfer domains to a different directory:** To allow personal use of organization email on one or more domains, [transfer the domains to one target directory](https://helpx.adobe.com/business/enterprise/directories-domains-access/directories-and-domains/move-domains-across-directories.html), then turn off domain enforcement for that directory.
 
-**Allow automatic account creation:** To let users create a [!DNL Federated ID] with only an email address, enable both domain enforcement and [automatic account creation](https://helpx.adobe.com/business/enterprise/directories-domains-access/directories-and-domains/enable-automatic-account-creation.html).
+**Allow automatic account creation:** To let users create a Federated ID with only an email address, enable both domain enforcement and [automatic account creation](https://helpx.adobe.com/business/enterprise/directories-domains-access/directories-and-domains/enable-automatic-account-creation.html).
