@@ -49,6 +49,7 @@ role: User, Admin
   - [FAQ](faq.md)
 - Adobe Commerce Support {#adobe-commerce-support}
   - [Adobe Commerce support overview](adobe-commerce-support/adobe-commerce-support-overview.md)
+  - [Adobe Commerce on cloud infrastructure FAQ](adobe-commerce-support/adobe-commerce-on-cloud-infrastructure-faq.md)
   - Adobe Commerce holiday readiness {#adobe-commerce-holiday-readiness}
     - [Overview](/help/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-holiday-readiness-overview/holiday-readiness-overview.md)
     - [Performance optimization](/help/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-holiday-readiness-overview/performance-optimization.md)
