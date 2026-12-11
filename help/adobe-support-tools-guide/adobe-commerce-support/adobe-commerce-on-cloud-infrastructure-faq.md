@@ -335,7 +335,7 @@ A 403 Forbidden response means the request was understood but access was denied.
 
 #### How do I set up AWS PrivateLink?
 
-Submit a Support ticket with your project ID, AWS account ID, endpoint service name and the ports you need (for example, 3306 for MySQL). Adobe and your team each complete one side of the connection, then you accept the pending connection. Setup usually takes a few business days.
+Submit a Support ticket with your project ID, AWS account ID, endpoint service name and the ports you need (for example, 3306 for MySQL). Adobe and your team each complete one side of the connection, then you accept the pending connection. Setup usually takes a few business days. For prerequisites and setup details, see [PrivateLink service](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/privatelink-service).
 
 #### How do I get New Relic access?
 
