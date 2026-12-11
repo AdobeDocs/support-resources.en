@@ -183,7 +183,7 @@ See [Backup (snapshot) on Cloud: FAQ](https://experienceleague.adobe.com/en/docs
 
 #### How do I create a manual backup?
 
-For Starter and Pro Integration, create a manual backup from the Cloud Console or a snapshot from the Cloud CLI. You must have an Admin role for the environment. A manual backup can be restored within seven days.
+For Starter and Pro Integration, create a manual backup from the Cloud Console or a snapshot from the Cloud CLI. You must have an [Admin role](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/user-access) for the environment. A manual backup can be restored within seven days.
 
 For Pro Staging and Production, create a database dump when you need a separate manual database backup. Your team is responsible for creating and restoring database dumps; Adobe/Platform does not perform these customer-managed dump/restore operations. See [Back up the database](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/storage/database-dump).
 
