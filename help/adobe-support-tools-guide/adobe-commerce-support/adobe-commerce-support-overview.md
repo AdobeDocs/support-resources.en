@@ -24,5 +24,8 @@ role_v2:
 
 Adobe Commerce Support articles help you open and manage Adobe Commerce support cases, understand policies and escalation paths, operate Adobe Commerce on cloud infrastructure, apply patches, and use support-related tools.
 
+For answers about cloud service upgrades, maintenance, backups, scaling, and support, see [Adobe Commerce on cloud infrastructure FAQ](adobe-commerce-on-cloud-infrastructure-faq.md).
+
 For the full Support guide—including products outside Commerce—see [Adobe Support and Tools Guide overview](../adobe-support-tools-guide-overview.md).
+
 
