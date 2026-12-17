@@ -1,5 +1,5 @@
 ---
-title: Domain Enforcement for Restricted Authentication
+title: Domain enforcement for restricted authentication
 description: Learn about domain enforcement in Adobe Admin Console. Restrict organization email domains to your identity provider and prevent personal Adobe ID creation.
 feature-set: Experience Cloud Services
 solution: Admin Console
