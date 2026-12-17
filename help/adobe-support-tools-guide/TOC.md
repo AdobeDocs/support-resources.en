@@ -46,6 +46,7 @@ role: User, Admin
   - [Migrate existing users to the Adobe Admin Console](adobe-admin-console/migrate-existing-users-to-the-adobe-admin-console.md)
   - [Migrate Frame.io user management to the Admin Console](adobe-admin-console/migrate-user-management-to-the-adobe-admin-console.md)
   - [Federated guest access](/help/adobe-support-tools-guide/adobe-admin-console/federated-guest-access.md)
+  - [Domain enforcement for restricted authentication](/help/adobe-support-tools-guide/adobe-admin-console/domain-enforcement-for-restricted-authentication.md)
 - Adobe Workfront Support {#workfront}
   - [FAQ](faq.md)
 - Adobe Commerce Support {#adobe-commerce-support}

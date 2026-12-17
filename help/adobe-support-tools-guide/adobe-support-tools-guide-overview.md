@@ -32,4 +32,3 @@ The guide also explains how **[!UICONTROL Support administrator]** and related s
 - **[Adobe Admin Console](adobe-admin-console/admin-console-overview.md)** — Administration for organizations and the Global Admin Console: roles, users, products, policies, reporting, and related tasks.
 - **[Adobe Commerce support](adobe-commerce-support/adobe-commerce-support-overview.md)** — Commerce support in Experience League, plus articles on tools, cloud operations, security and patching, ticket practices, privacy, and platform lifecycle.
 - **[Adobe Workfront support](faq.md)** — Frequently asked questions for the Adobe Business Platform and Admin Console in a Workfront context.
- 
