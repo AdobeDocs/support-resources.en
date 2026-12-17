@@ -1,6 +1,6 @@
 ---
-title: Federated Guest Access
-description: Learn about Federated Guest Access in Adobe Admin Console. Onboard external partners as federated users with the same SSO and security controls as employees.
+title: Federated guest access
+description: Learn about Federated guest access in Adobe Admin Console. Onboard external partners as federated users with the same SSO and security controls as employees.
 feature-set: Experience Cloud Services
 solution: Admin Console
 feature: Admin Console
@@ -28,19 +28,19 @@ topic_v2:
     internal-label: Security
 ---
 
-# Federated Guest Access
+# Federated guest access
 
-Federated Guest Access lets enterprise admins onboard external agency, vendor, and consultancy workers in Adobe Admin Console with the same SSO and security standards that apply to internal employees.
+Federated guest access lets enterprise admins onboard external agency, vendor, and consultancy workers in Adobe Admin Console with the same SSO and security standards that apply to internal employees.
 
 >[!Important]
 >
->Federated Guest Access is available only to organizations that purchased an enterprise plan directly from Adobe and have at least one active federated directory. If the organization meets these criteria but the feature is missing in Admin Console, contact [Adobe Support](https://adminconsole.adobe.com/support).
+>Federated guest access is available only to organizations that purchased an enterprise plan directly from Adobe and have at least one active federated directory. If the organization meets these criteria but the feature is missing in Admin Console, contact [Adobe Support](https://adminconsole.adobe.com/support).
 
 ## Overview
 
 Creating a Federated ID user previously required ownership of the email domain. That requirement blocked the onboarding of users on external domains, including personal email domains that cannot be claimed and domains claimed by other organizations.
 
-With Federated Guest Access, admins can add a user with any email address as a federated user of the organization. SSO is then enforced the same way for internal employees and external partners. The feature supports a limited set of products. See [Supported products](#supported-products).
+With Federated guest access, admins can add a user with any email address as a federated user of the organization. SSO is then enforced the same way for internal employees and external partners. The feature supports a limited set of products. See [Supported products](#supported-products).
 
 ## Supported products
 
@@ -54,9 +54,9 @@ Federated guests can be assigned only the following products:
 
 Assigning any other product to a federated guest [fails without consuming a license](https://helpx.adobe.com/business/enterprise/products-entitlements/manage-products/assign-products.html). To give external partners other products, use an [alternative onboarding method](https://helpx.adobe.com/business/enterprise/users/users-and-groups/manage-users-individually.html) that provides proper license entitlement.
 
-## Benefits of Federated Guest Access
+## Benefits of Federated guest access
 
-Federated Guest Access provides these benefits:
+Federated guest access provides these benefits:
 
 - **Seamless collaboration.** External partners get access to Adobe tools without friction.
 - **Unified security.** Admins enforce consistent SSO and authentication policies for all users.
@@ -65,9 +65,9 @@ Federated Guest Access provides these benefits:
 
 ## Business scenarios and use cases
 
-Federated Guest Access suits organizations that rely on outside expertise, such as marketing teams working with agencies, IT departments hiring consultants, and companies collaborating across organizations.
+Federated guest access suits organizations that rely on outside expertise, such as marketing teams working with agencies, IT departments hiring consultants, and companies collaborating across organizations.
 
-Consider a contractor from vendor.com who joins a company for a short project. Previously, the company could onboard the contractor only through an existing federated account controlled by the contractor's employer. With Federated Guest Access, the company adds the contractor as a federated guest in its own directory. The contractor signs in through the company SSO to use apps such as Workfront or AEM Assets, without needing an email address on the company domain.
+Consider a contractor from vendor.com who joins a company for a short project. Previously, the company could onboard the contractor only through an existing federated account controlled by the contractor's employer. With Federated guest access, the company adds the contractor as a federated guest in its own directory. The contractor signs in through the company SSO to use apps such as Workfront or AEM Assets, without needing an email address on the company domain.
 
 The guest account is independent of the employer account, with separate entitlements and assets. The contractor can switch between the two accounts with the account switcher. Each switch requires signing out and re-authenticating with the other account's login method. Neither organization can see the other's accounts, and the employer needs to make no changes.
 
@@ -99,7 +99,7 @@ To see which organizations use your claimed domains as guest domains:
 
 1. Sign in to [Admin Console](https://adminconsole.adobe.com/) and go to **[!UICONTROL Settings]** > **[!UICONTROL Identity Settings]**.
 1. Open the **[!UICONTROL Domains]** tab.
-1. Select **[!UICONTROL More options (...)]**, and then select **[!UICONTROL Download federated guest access report]**.
+1. Select **[!UICONTROL More options (...)]**, and then select **[!UICONTROL Download Federated Guest Access report]**.
 
 ### Block or allow guest domain usage
 
@@ -140,7 +140,7 @@ When one email address is linked to multiple Adobe accounts, the account switche
 
 ## Global Admin Console hierarchy
 
-Only organizations with Federated Guest Access enabled can add guest domains. A guest domain added by a parent organization is visible to all child organizations in the hierarchy. The owning organization can form trust relationships with other organizations in the hierarchy to use the domain like any other claimed domain.
+Only organizations with Federated guest access enabled can add guest domains. A guest domain added by a parent organization is visible to all child organizations in the hierarchy. The owning organization can form trust relationships with other organizations in the hierarchy to use the domain like any other claimed domain.
 
 Only one directory in the hierarchy can add a given guest domain. Organizations outside the hierarchy cannot see or use these guest domains, even with trust relationships, and their users are added as business IDs managed by Adobe or the domain owner. When the same email address is registered in multiple organizations, separate federated guest accounts are created, so users must switch between accounts.
 
@@ -148,7 +148,7 @@ Only one directory in the hierarchy can add a given guest domain. Organizations 
 
 **Why don't I see the Guest domains tab?**
 
-If you don't see the **[!UICONTROL Guest domains]** tab, your organization may not be eligible for Federated Guest Access. To be eligible, you must have an enterprise plan purchased directly from Adobe and at least one active federated directory. If you meet these criteria but still don't see the tab, contact [Adobe Support](https://adminconsole.adobe.com/support) to request enablement.
+If you don't see the **[!UICONTROL Guest domains]** tab, your organization may not be eligible for Federated guest access. To be eligible, you must have an enterprise plan purchased directly from Adobe and at least one active federated directory. If you meet these criteria but still don't see the tab, contact [Adobe Support](https://adminconsole.adobe.com/support) to request enablement.
 
 **I can see the Guest domains tab, but I am unable to add the domain I want. Is something wrong?**
 
@@ -178,7 +178,7 @@ To review the complete provisioning status across your users, download the licen
 
 **My guest domain just got its access revoked by the domain owner. What's going to happen?**
 
-* When the domain owner blocks guest domain access for their claimed domain, you can no longer use that guest domain for federated guest access.
+* When the domain owner blocks guest domain access for their claimed domain, you can no longer use that guest domain for Federated guest access.
 * You cannot add any new federated guests with that guest domain.
 * Your existing federated guests with that guest domain are placed in a *revoked federated guest* status. Under this status, revoked federated guests are blocked from signing in to their accounts. Any entitlements previously assigned to them are placed in a **[!UICONTROL no-access]** provisioning status.
 * When the domain owner restores guest domain access, previously revoked federated guests are reactivated. Each federated guest can sign in once more, and the entitlement provisioning status updates to **[!UICONTROL completed]**, allowing continued use of the assigned products.
