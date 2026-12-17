@@ -32,7 +32,7 @@ topic_v2:
 
 Federated Guest Access lets enterprise admins onboard external agency, vendor, and consultancy workers in Adobe Admin Console with the same SSO and security standards that apply to internal employees.
 
->[!NOTE]
+>[!Important]
 >
 >Federated Guest Access is available only to organizations that purchased an enterprise plan directly from Adobe and have at least one active federated directory. If the organization meets these criteria but the feature is missing in Admin Console, contact [Adobe Support](https://adminconsole.adobe.com/support).
 
