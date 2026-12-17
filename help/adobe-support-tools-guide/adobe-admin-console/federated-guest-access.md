@@ -95,7 +95,7 @@ Add a guest domain to a federated directory so that users on that domain can be 
 
 Domain owners can see which organizations use their claimed domains as guest domains. Guest domain usage does not affect domain ownership or the owner's users.
 
-To review what other organizations in Adobe are using your claimed domains as a guest domain:
+To see which organizations use your claimed domains as guest domains:
 
 1. Sign in to [Admin Console](https://adminconsole.adobe.com/) and go to **[!UICONTROL Settings]** > **[!UICONTROL Identity Settings]**.
 1. Open the **[!UICONTROL Domains]** tab.
